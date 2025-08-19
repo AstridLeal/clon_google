@@ -1,122 +1,152 @@
 <!DOCTYPE html>
+<!-- Declaración del tipo de documento HTML5 -->
 <html lang="es">
+<!-- Idioma principal español -->
 <head>
+    <!-- Encabezado del documento (metadatos y recursos) -->
     <meta charset="UTF-8">
+    <!-- Codificación de caracteres UTF-8 para soportar caracteres especiales -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Configuración para responsive design en dispositivos móviles -->
     <title>Google</title>
+    <!-- Título que aparece en la pestaña del navegador -->
+    
     <style>
+        /* Estilos CSS para toda la página */
+        
         body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            height: 100vh;
-            background-color: #fff;
+            font-family: Arial, sans-serif;  /* Fuente similar a Google */
+            margin: 0;  /* Elimina márgenes por defecto */
+            padding: 0;  /* Elimina padding por defecto */
+            display: flex;  /* Usa flexbox para el layout */
+            flex-direction: column;  /* Elementos en columna vertical */
+            align-items: center;  /* Centrado horizontal */
+            height: 100vh;  /* Altura completa del viewport */
+            background-color: #fff;  /* Fondo blanco */
         }
         
         .logo {
-            margin-top: 150px;
-            margin-bottom: 30px;
+            margin-top: 150px;  /* Espacio superior para el logo */
+            margin-bottom: 30px;  /* Espacio inferior */
         }
         
         .logo img {
-            width: 272px;
-            height: 92px;
+            width: 272px;  /* Ancho del logo */
+            height: 92px;  /* Alto del logo (mismas proporciones que Google) */
         }
         
         .search-container {
-            width: 582px;
+            width: 582px;  /* Ancho similar al buscador de Google */
             position: relative;
-            margin-bottom: 30px;
+            margin-bottom: 30px;  /* Espacio inferior */
         }
         
         .search-bar {
-            width: 100%;
-            padding: 12px 20px;
-            font-size: 16px;
-            border: 1px solid #dfe1e5;
-            border-radius: 24px;
-            outline: none;
-            transition: all 0.3s;
+            width: 100%;  /* Ocupa todo el ancho del contenedor */
+            padding: 12px 20px;  /* Espaciado interno */
+            font-size: 16px;  /* Tamaño de fuente */
+            border: 1px solid #dfe1e5;  /* Borde sutil */
+            border-radius: 24px;  /* Bordes redondeados */
+            outline: none;  /* Elimina el outline por defecto */
+            transition: all 0.3s;  /* Transición suave para efectos hover */
         }
         
+        /* Efecto hover para la barra de búsqueda */
         .search-bar:hover {
-            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
-            border-color: rgba(223, 225, 229, 0);
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);  /* Sombra similar a Google */
+            border-color: rgba(223, 225, 229, 0);  /* Borde transparente */
         }
         
+        /* Efecto cuando la barra está enfocada */
         .search-bar:focus {
             box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
             border-color: rgba(223, 225, 229, 0);
         }
         
         .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
+            display: flex;  /* Organiza los botones en línea */
+            justify-content: center;  /* Centrado horizontal */
+            gap: 15px;  /* Espacio entre botones */
         }
         
+        /* Estilos para ambos botones */
         .search-button, .lucky-button {
-            background-color: #f8f9fa;
-            border: 1px solid #f8f9fa;
-            border-radius: 4px;
-            color: #3c4043;
-            font-size: 14px;
-            padding: 10px 16px;
-            margin: 11px 4px;
-            cursor: pointer;
-            transition: border-color 0.3s;
+            background-color: #f8f9fa;  /* Color de fondo */
+            border: 1px solid #f8f9fa;  /* Borde */
+            border-radius: 4px;  /* Esquinas ligeramente redondeadas */
+            color: #3c4043;  /* Color de texto */
+            font-size: 14px;  /* Tamaño de fuente */
+            padding: 10px 16px;  /* Espaciado interno */
+            margin: 11px 4px;  /* Márgenes externos */
+            cursor: pointer;  /* Cursor tipo pointer */
+            transition: border-color 0.3s;  /* Transición suave */
         }
         
+        /* Efecto hover para los botones */
         .search-button:hover, .lucky-button:hover {
-            border: 1px solid #dadce0;
-            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #dadce0;  /* Borde más visible */
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);  /* Sombra sutil */
         }
     </style>
 </head>
 <body>
+    <!-- Contenido visible de la página -->
+    
+    <!-- Contenedor del logo -->
     <div class="logo">
+        <!-- Logo de Google (imagen oficial) -->
         <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google">
     </div>
     
+    <!-- Contenedor de la barra de búsqueda -->
     <div class="search-container">
+        <!-- Input de búsqueda -->
         <input type="text" class="search-bar" id="searchInput" placeholder="Buscar con Google">
     </div>
     
+    <!-- Contenedor de los botones -->
     <div class="buttons">
+        <!-- Botón de búsqueda normal -->
         <button class="search-button" id="searchButton">Buscar con Google</button>
+        <!-- Botón "Me siento con suerte" (redirige a Wikipedia) -->
         <button class="lucky-button" id="luckyButton">Me siento con suerte</button>
     </div>
 
+    <!-- JavaScript para la funcionalidad -->
     <script>
+        // Obtener referencias a los elementos del DOM
         const searchInput = document.getElementById('searchInput');
         const searchButton = document.getElementById('searchButton');
         const luckyButton = document.getElementById('luckyButton');
         
+        // Función para búsqueda normal (redirige a Google)
         function search() {
-            const query = searchInput.value.trim();
-            if (query) {
+            const query = searchInput.value.trim();  // Obtener y limpiar el texto de búsqueda
+            if (query) {  // Solo si hay texto
+                // Redireccionar a Google con la búsqueda codificada
                 window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
             }
         }
         
+        // Función para "Me siento con suerte" (redirige a Wikipedia)
         function luckySearch() {
-            const query = searchInput.value.trim();
-            if (query) {
-                window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}&btnI=I%27m+Feeling+Lucky`;
+            const query = searchInput.value.trim();  // Obtener y limpiar el texto
+            if (query) {  // Solo si hay texto
+                // Redireccionar directamente al artículo de Wikipedia en español
+                window.location.href = `https://es.wikipedia.org/wiki/${encodeURIComponent(query)}`;
             }
         }
         
+        // Event listener para la tecla Enter en la barra de búsqueda
         searchInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                search();
+            if (e.key === 'Enter') {  // Si se presiona Enter
+                search();  // Ejecutar búsqueda normal
             }
         });
         
-        searchButton.addEventListener('click', search);
-        luckyButton.addEventListener('click', luckySearch);
+        // Event listeners para los botones
+        searchButton.addEventListener('click', search);  // Click en "Buscar con Google"
+        luckyButton.addEventListener('click', luckySearch);  // Click en "Me siento con suerte"
     </script>
 </body>
 </html>
